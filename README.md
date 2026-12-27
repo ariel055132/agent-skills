@@ -32,19 +32,51 @@
 
 ## 在同一台 Mac 共用一份 Skills
 
-以下是手動安裝流程。單純 clone 倉庫不會變更現有安裝。
+這份倉庫就是本機使用的版本。安裝工具依 [skills.txt](skills.txt) 逐套建立直接連結，兩個入口會讀取同一份檔案。編輯檔案、切換分支或更新倉庫都會改變下次讀取的內容，未提交的草稿也會生效。
 
-1. 選定已檢查過的 Git 版本，用 `git rev-parse HEAD` 記下完整 commit ID。從該版本匯出 `skills/` 到獨立目錄，例如 `~/.local/share/agent-skills/releases/<commit>/skills/`。這樣在工作區修改草稿時，已安裝的版本仍然可用。
-2. 逐一檢查兩個工具的同名入口。若已有資料夾、連結或其他位置的同名 Skill，先比對與備份，避免覆寫或重複載入。
-3. 針對選用的每套 Skill，在 [Codex](https://learn.chatgpt.com/docs/build-skills) 與 [Claude Code](https://code.claude.com/docs/en/skills) 的個人目錄各建一個符號連結，指向同一份套件。以 `repo-code-map` 為例，兩個入口如下。
+```text
+~/.agents/skills/repo-code-map  ──┐
+                                  ├──→ <repo>/skills/repo-code-map
+~/.claude/skills/repo-code-map  ──┘
+```
 
-   ```text
-   ~/.agents/skills/repo-code-map  ──┐
-                                     ├──→ ~/.local/share/agent-skills/releases/<commit>/skills/repo-code-map
-   ~/.claude/skills/repo-code-map  ──┘
-   ```
+### 新 Mac 安裝與換機還原
 
-4. 在兩個工具各開一個新對話，指定同一套 Skill，核對讀到的 `SKILL.md` 與試用結果。更新時先建立新版本，保留舊目錄，以便將連結切回。換機時依保存的 commit ID 與套件清單重建連結。
+需要 Git、Python 3.9 以上與兩個工具預設的個人 Skills 目錄。安裝腳本只使用 Python 標準函式庫。先選好長期存放倉庫的位置，避免日後搬動造成連結失效。
+
+```sh
+git clone https://github.com/ariel055132/agent-skills.git
+cd agent-skills
+python3 scripts/skills.py plan
+python3 scripts/skills.py install
+python3 scripts/skills.py check
+```
+
+若已有本機倉庫，直接在根目錄執行最後三行。換機前先確認所需修改已推送，並記下 `git rev-parse HEAD`。要還原特定版本，可在安裝前用 `git switch --detach <commit>` 選擇含安裝工具的已驗收版本。Git 的本機信箱設定、其他 Skills 和各平台的登入狀態需另外處理。
+
+`check` 會核對套件入口、同層引用和兩端的符號連結。接著在 [Codex](https://learn.chatgpt.com/docs/build-skills) 與 [Claude Code](https://code.claude.com/docs/en/skills) 各開一個新對話，指定 `repo-code-map` 並比對讀取的 `SKILL.md` 路徑。若清單仍舊，重新啟動 Codex，或在 Claude Code 執行 `/reload-skills`。
+
+### 已安裝同名 Skills
+
+一般安裝遇到同名資料夾或其他連結會停止。若要接管舊安裝，請先結束正在改寫 Skills 的工作，預覽後再執行遷移。
+
+```sh
+python3 scripts/skills.py plan --migrate
+python3 scripts/skills.py install --migrate
+```
+
+- 工具會比對檔案、子目錄與執行位元。遇到內容差異、套件內的連結或未知的同名連結，請先在倉庫外備份並釐清差異。
+- 舊的實體套件與原先從 Claude 指向 `~/.agents/skills/` 的連結會移入 `~/.local/share/agent-skills/backups/<id>/`。工具也會檢查 `~/.codex/skills/` 的同名舊套件，避免重複載入。舊目錄與備份區須在同一檔案系統。
+- 安裝失敗時會嘗試自動還原。若安裝中斷或想復原，從原本的倉庫位置執行 `python3 scripts/skills.py rollback <id>`，將 `<id>` 換成安裝時印出的備份目錄名稱。多次安裝請由新到舊還原。這只還原入口和搬走的原始套件，保留工作區修改。
+
+### 日常更新
+
+- **修改現有套件**　直接編輯 `skills/<name>/`，測試後再提交與推送。要隔離實驗，請在另一個 Git worktree 開發。
+- **同步另一台 Mac**　先檢查 `git status`，確認工作區乾淨後執行 `git pull --ff-only`，再執行 `python3 scripts/skills.py install`。正確的入口會沿用。
+- **新增套件**　將目錄名稱加到 `skills.txt`，執行 `plan` 和 `install`。更名或移除套件前先核對舊連結，工具會回報仍指向本倉庫的清單外入口，保留它們供人工核對。
+- **驗證工具**　在倉庫根目錄執行 `python3 -B -m unittest discover -s tests -v`。測試會建立暫存家目錄。
+
+### 選用的類別圖功能
 
 類別圖功能另有執行需求。[產生 PNG](skills/plan-with-class-diagram/references/class-diagram-image.md) 需要 Python 3.9 以上及 Chrome、Edge 或 Chromium，首次執行會下載 Mermaid。[分析 Java 類別](skills/plan-with-class-diagram/references/java-class-graph.md) 使用 Python 3.10 以上及 `uv`，請保留腳本旁的 `.py.lock`。
 
