@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo 程式碼地圖"
+  short_description: "建立與維護 repo 架構索引，讓後續修改先查地圖，再定位程式碼與測試"
+  default_prompt: "使用 $repo-code-map 分析目前 repo 的程式碼架構，建立可查找功能、檔案、符號與測試的 Markdown 索引，並設定後續修改前先查閱索引的 repo 指引。"

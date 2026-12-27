@@ -1,0 +1,46 @@
+%%{init: {"themeVariables": {"noteBkgColor": "#ffffff", "noteBorderColor": "#9e9e9e", "clusterBkg": "#fafafa", "clusterBorder": "#9e9e9e"}}}%%
+classDiagram
+    class ReportExporter["🆕 ReportExporter"]:::added {
+        <<interface>>
+        +export(List~Order~ orders) String
+    }
+    class CsvReportExporter["🆕 CsvReportExporter"]:::added {
+        -String delimiter
+        +export(List~Order~ orders) String
+    }
+    class ReportService["🆕 ReportService"]:::added {
+        -ReportExporter exporter
+        -OrderRepository repository
+        +exportOrders(LocalDate from, LocalDate to) String
+    }
+    class Order["✏️ Order"]:::changed {
+        -List~OrderItem~ items
+        -String legacyNo ❌
+        +calculateTotal() Money 🆕
+        +cancel(String reason) void ✏️
+        +printReport() void ❌
+    }
+    class OrderItem {
+        +getSubtotal() Money
+    }
+    class OrderRepository {
+        +findByDateRange(LocalDate from, LocalDate to) List~Order~
+    }
+    class LegacyReportPrinter["❌ LegacyReportPrinter"]:::removed {
+        +print(Order order) void
+    }
+
+    ReportExporter <|.. CsvReportExporter
+    ReportService o-- ReportExporter
+    ReportService o-- OrderRepository
+    ReportExporter ..> Order
+    OrderRepository ..> Order
+    Order "1" *-- "1..*" OrderItem
+    Order ..> LegacyReportPrinter : ❌
+
+    classDef added fill:#d4edda,stroke:#2e7d32,color:#1b1b1b
+    classDef changed fill:#fff3cd,stroke:#b8860b,color:#1b1b1b
+    classDef removed fill:#f8d7da,stroke:#c62828,color:#1b1b1b,stroke-dasharray:6 4
+
+    note "🆕 新增　✏️ 修改　❌ 刪除<br>沒有符號的類別，以及 ✏️ 類別裡沒有符號的成員：不變動"
+    note for Order "✏️ cancel()：已出貨的訂單改為不可取消"

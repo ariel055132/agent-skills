@@ -1,0 +1,33 @@
+# macOS and editors
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local settings and credentials
+.env
+.env.*
+*.pem
+*.key
+/.claude/
+/.codex/
+/.agents/
+/CLAUDE.local.md
+
+# Local copies, logs and exports
+/skill-workspaces/
+/releases/
+/install.json
+*.log
+*.jsonl
+*.zip
+*.tar.gz
