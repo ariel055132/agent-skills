@@ -20,7 +20,13 @@
 
 ### 編寫與維護 Skills
 
-從零定義流程，用 [skill-form-sop](skills/skill-form-sop/SKILL.md) 整理步驟和分支。有了流程之後，按工作類型選擇下表的工具。
+要新建或改善一套 Skill，從 [skill-engineering](skills/skill-engineering/SKILL.md) 開始。它會整理方案，取得核准後在私人副本製作與驗收，再交給 [skill-repository-management](skills/skill-repository-management/SKILL.md) 審查公開內容、更新倉庫、安裝並查驗兩端。管理端只暫存可分離的本次差異，交由 [git-conventional-commit](skills/git-conventional-commit/SKILL.md) 擬提交訊息。Commit 和 Push 由你執行。
+
+> 幫我建立一套 release-note-review Skill，檢查更新說明是否交代影響範圍和驗證方法。先給我看方案。
+
+只想確認能否公開或檢查安裝時，可直接指定管理端。改善現有 Skill 時只使用目前對話和你明確提供的材料。公開範例採用合成資料，私人工作目錄與備份留在倉庫外。
+
+若只需要其中一個製作步驟，用 [skill-form-sop](skills/skill-form-sop/SKILL.md) 整理步驟和分支。有了流程之後，按工作類型選擇下表的工具。
 
 | 要處理的內容 | 直接撰寫或修改 | 從既有流程抽出並接回原步驟 |
 | --- | --- | --- |
@@ -73,8 +79,8 @@ python3 scripts/skills.py install --migrate
 
 - **修改現有套件**　直接編輯 `skills/<name>/`，測試後再提交與推送。要隔離實驗，請在另一個 Git worktree 開發。
 - **同步另一台 Mac**　先檢查 `git status`，確認工作區乾淨後執行 `git pull --ff-only`，再執行 `python3 scripts/skills.py install`。正確的入口會沿用。
-- **新增套件**　將目錄名稱加到 `skills.txt`，執行 `plan` 和 `install`。更名或移除套件前先核對舊連結，工具會回報仍指向本倉庫的清單外入口，保留它們供人工核對。
-- **驗證工具**　在倉庫根目錄執行 `python3 -B -m unittest discover -s tests -v`。測試會建立暫存家目錄。
+- **新增套件**　審查套件後，更新本頁與 `skills.txt`。例如在既有安裝上執行 `python3 scripts/skills.py plan --only sample-review`，確認後把 `plan` 換成 `install`，最後執行 `check`。請替換範例名稱。若其他套件也需要異動，限定安裝會整批停止。更名或移除套件前先核對舊連結，工具會回報仍指向本倉庫的清單外入口，保留它們供人工核對。
+- **驗證工具**　在倉庫根目錄執行 `python3 -B -m unittest discover -s tests -v`。測試會建立暫存家目錄。另以 `python3 -B skills/skill-engineering/tests/test_scripts.py` 和 `python3 -B -m unittest discover -s skills/skill-repository-management/tests -v` 測試兩套工具。
 
 ### 選用的類別圖功能
 

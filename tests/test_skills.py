@@ -113,6 +113,26 @@ class InstallTest(unittest.TestCase):
         self.call("install", fail=True)
         self.assertFalse(self.agents.exists())
 
+    def test_only_never_repairs_a_different_skill(self):
+        self.call("install")
+        (self.agents / "one").unlink()
+        self.call("plan", "--only", "one")
+        (self.claude / "two").unlink()  # 預演後，其他套件的入口改變
+        self.call("install", "--only", "one", fail=True)
+        self.assertFalse(os.path.lexists(self.agents / "one"))
+        self.assertFalse(os.path.lexists(self.claude / "two"))
+        self.backup()  # 沒有第二批安裝
+        self.call("install", "--only", "one", "two")
+        self.call("check")
+        self.call("install", "--only", "one")
+
+    def test_only_never_adopts_or_overwrites(self):
+        self.old_install()
+        for args in (("one", "two"), ("one", "--migrate"), ("absent",)):
+            self.call("install", "--only", *args, fail=True)
+        self.assertFalse((self.agents / "one").is_symlink())
+        self.assertTrue((self.legacy / "two/SKILL.md").is_file())
+
     def test_stale_managed_links_are_reported_not_removed(self):
         self.call("install")
         self.catalog.write_text("one\n")

@@ -86,7 +86,10 @@ def destination(root, name):
     return None if root == LEGACY else "link:" + str(REPO / "skills" / name)
 
 
-def plan(names, migrate):
+def plan(names, migrate, only=None):
+    if only is not None:
+        require(not migrate and only and set(only) <= set(names),
+                "限定安裝只能指定清單內的套件，不能同時接管舊版")
     changes = []
     for name in names:
         source = REPO / "skills" / name
@@ -97,6 +100,9 @@ def plan(names, migrate):
             expected = destination(root, name)
             if current == expected:
                 continue
+            if only is not None:
+                require(name in only and root in ACTIVE and current is None,
+                        f"超出本次新增入口的範圍：{path}")
             if current is not None:
                 require(migrate, f"已有同名入口：{path}，請先比對，再用 plan --migrate 預覽")
                 if current.startswith("dir:"):
@@ -198,15 +204,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     for cmd, help_text in (("plan", "唯讀預覽"), ("install", "安裝並驗證")):
-        sub.add_parser(cmd, help=help_text).add_argument(
-            "--migrate", action="store_true", help="接管內容相同的舊套件和既有的 Claude 至 Codex 連結")
+        mode = sub.add_parser(cmd, help=help_text).add_mutually_exclusive_group()
+        mode.add_argument("--migrate", action="store_true",
+                          help="接管內容相同的舊套件和既有的 Claude 至 Codex 連結")
+        mode.add_argument("--only", nargs="+", metavar="NAME",
+                          help="僅允許建立指定套件缺少的入口，發現額外變更就整批停止")
     sub.add_parser("check", help="檢查兩端入口與來源")
     sub.add_parser("rollback", help="復原一次安裝").add_argument("backup_id")
     args = parser.parse_args()
     if args.action == "check":
         check(packages())
     elif args.action == "plan":
-        changes = plan(packages(), args.migrate)
+        changes = plan(packages(), args.migrate, args.only)
         for root, name, before in changes:
             action = "保留舊版到備份區" if root == LEGACY else "備份並連結" if before else "建立連結"
             print(f"{action}  ~/{root}/skills/{name}")
@@ -221,7 +230,8 @@ def main():
                 restore(args.backup_id)
             else:
                 names = packages()
-                install(names, plan(names, args.migrate))
+                # 鎖內驗證後直接套用同一批變更，避免預覽後擴大範圍。
+                install(names, plan(names, args.migrate, args.only))
 
 
 if __name__ == "__main__":

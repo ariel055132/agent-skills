@@ -5,8 +5,10 @@ repo-code-map
 skill-derive-rule
 skill-derive-script
 skill-derive-template
+skill-engineering
 skill-form-rule
 skill-form-script
 skill-form-sop
 skill-form-template
+skill-repository-management
 trunk-based-development
