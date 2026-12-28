@@ -5,7 +5,7 @@
   },
   {
     "name": "skill-engineering",
-    "description": "建立新 Skill（包含把對話中做過的流程做成 Skill），或在使用者不滿意既有 Skill 的結果，要求找出原因、優化、模組化、合併、拆分或重新設計時使用。優化時先沿相關 Skill 找出落差根因並取得確認，再以 skill-form-sop 推導流程，逐步驟編排 skill-derive-script、skill-derive-template、skill-derive-rule，方案核准後實作、實跑驗收。共用倉庫模式交由管理端審查、安裝到 Codex 與 Claude Code 並準備 Git 變更。單純查驗安裝或管理倉庫時使用管理端。目標步驟與要補的規則、樣板或腳本都已明確時，直接使用對應的 skill-derive-*。"
+    "description": "為既有 Skill 首次導入、補齊或更新 evaluations，保留原本的 SOP 或非 SOP 格式。建立新 Skill（包含把對話中做過的流程做成 Skill），或在使用者不滿意既有 Skill 的結果，要求找出原因、優化、模組化、合併、拆分或重新設計時使用。優化時先沿相關 Skill 找出落差根因並取得確認，再以 skill-form-sop 推導流程，逐步驟編排 skill-derive-script、skill-derive-template、skill-derive-rule，方案核准後實作、實跑驗收。共用倉庫模式交由管理端審查、安裝到 Codex 與 Claude Code 並準備 Git 變更。單純查驗安裝或管理倉庫時使用管理端。目標步驟與要補的規則、樣板或腳本都已明確時，直接使用對應的 skill-derive-*。"
   },
   {
     "name": "skill-repository-management",

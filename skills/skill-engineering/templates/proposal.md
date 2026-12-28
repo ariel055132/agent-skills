@@ -9,6 +9,7 @@
 - **比較過的方向**：{{compared_directions}}
 - **自行推定、可以調整的內容**：{{assumptions}}
 - **交付範圍**：{{delivery_scope}}
+- **各套原始格式、驗收範圍與可改路徑**：{{evaluation_scope}}
 
 ## Skill 設計
 

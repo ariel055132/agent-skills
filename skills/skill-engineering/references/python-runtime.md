@@ -24,7 +24,22 @@ python3 "<本 Skill 目錄>/scripts/trace_skill_chain.py" --skills-root "<存放
 python3 "<本 Skill 目錄>/scripts/check_skill_package.py" --package "<Skill 目錄>" ["<Skill 目錄>" ...]
 ```
 
-- 檢查 frontmatter 限制、Phase 與步驟編號、動詞、分支與跳轉、能否走到結束、規則與樣板是否由 READ 載入、樣板是否成對、腳本宣告與引用的檔案是否存在。
+按原始格式選擇，預設為 `--format sop`。混合批次分開檢查，不依上一次檢查的結束碼決定格式。
+
+| 目標 | 結構選項 | 何時走完整驗收 |
+| --- | --- | --- |
+| 新建或原有 SOP | 預設，保留所有流程檢查 | 新建、製作端自身、已採用或明確指定導入 |
+| 既有非 SOP，保留格式 | `--format non-sop` | 已採用或明確指定導入 |
+
+只補案例時，兩種模式都必須另加 `--evaluations-only-from`，每次限一套。以下以非 SOP 示範。`before` 是事前保存的同名舊版實體目錄，`pkg` 為獨立候選。原始版本與案例授權都由控制者持有。
+
+```sh
+python3 -I -B "$checker" --package "$pkg" --format non-sop --evaluations-only-from "$before"
+```
+
+- 核對最上層 evaluations/ 以外的相對路徑、內容與檔案執行權限。候選必須有該目錄。目錄存在不代表案例合格，仍須依下節另跑 validate、prepare、verify。既有工具測試與範例保留，不能抵銷必要行為案例。
+- 相容模式檢查標頭、非空指引、正文的本地 Markdown 連結與明確的套件資源、Python 腳本宣告及指引。略過圍欄內範例和外部網址，不將一般專案路徑範例當作相依。遇 SOP 標記或斷鏈即失敗，不要求 Phase、跳轉、READ 或 DELEGATE。僅引用的舊套件不因此被加上案例。
+- 嚴格模式檢查 frontmatter 限制、Phase 與步驟編號、動詞、分支與跳轉、能否走到結束、規則與樣板是否由 READ 載入、樣板是否成對、腳本宣告與引用的檔案是否存在。
 - 只檢查結構，不判斷規則內容、流程設計或觸發效果是否正確。
 - 相鄰 Skill 要是實際資料夾。副本中若用連結代替，會檢查到連結指向的正式版，漏掉副本裡的錯誤。
 

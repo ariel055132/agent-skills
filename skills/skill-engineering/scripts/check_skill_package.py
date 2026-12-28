@@ -3,11 +3,14 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""檢查 Skill 套件的 frontmatter、SOP 流程與檔案引用是否完整。只讀取，不修改任何檔案。"""
+"""檢查 Skill 的標頭與資源。預設嚴格檢查 SOP，既有非 SOP 須明確指定。只讀取，不修改任何檔案。"""
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import stat
+from urllib.parse import unquote, urlsplit
 from dataclasses import dataclass, field
 from pathlib import Path
 import re
@@ -312,23 +315,124 @@ def check_resources(package: Path, steps: list) -> list:
         if partner not in templates:
             issues.append(Issue(0, "樣板", f"templates/{name} 缺少成對的 templates/{partner}"))
 
-    for path in files_in(package, "scripts"):
-        if path.suffix != ".py":
-            continue
-        relative = path.relative_to(package).as_posix()
-        header = re.search(r"^# /// script\n((?:#.*\n)*?)# ///$", read_text(path), re.MULTILINE)
-        if relative in delegated:
-            if not header or "requires-python" not in header[1] or "dependencies" not in header[1]:
-                issues.append(Issue(0, "腳本", f"{relative} 缺少 PEP 723 的 requires-python 或 dependencies"))
-        elif header:
-            issues.append(Issue(0, "腳本", f"沒有 DELEGATE 步驟執行 {relative}"))
+    issues.extend(check_scripts(package, delegated))
     if any(p.startswith("scripts/") for p in delegated) and not any(p.startswith("references/") for p in read):
         issues.append(Issue(0, "腳本", "SOP 會執行腳本，但沒有 READ 步驟讀取 references/ 的執行指引"))
     return issues
 
 
-def check_package(package: Path) -> tuple:
+def check_scripts(package: Path, delegated: set, *, prose: bool = False) -> list:
+    issues = []
+    for path in files_in(package, "scripts"):
+        if path.suffix != ".py":
+            continue
+        relative = path.relative_to(package).as_posix()
+        if path.is_symlink() or (package / "scripts").is_symlink():
+            issues.append(Issue(0, "腳本", f"不可透過連結讀取 {relative}"))
+            continue
+        header = re.search(r"^# /// script\n((?:#.*\n)*?)# ///$", read_text(path), re.MULTILINE)
+        if relative in delegated or prose:
+            if not header or "requires-python" not in header[1] or "dependencies" not in header[1]:
+                issues.append(Issue(0, "腳本", f"{relative} 缺少 PEP 723 的 requires-python 或 dependencies"))
+        elif header:
+            issues.append(Issue(0, "腳本", f"沒有 DELEGATE 步驟執行 {relative}"))
+    return issues
+
+
+def local_links(text: str):
+    """Markdown links are relative to the package. Inline code often names user files."""
+    for path in LINK.findall(text):
+        if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:|^//", path):
+            value = unquote(urlsplit(path).path)
+            if value:
+                yield value
+    for path in CODE.findall(text):
+        path = path.removeprefix("./")
+        sibling = re.fullmatch(r"\.\./[a-z0-9-]+/(?:SKILL\.md|(?:rules|references|scripts|templates|assets)/.+)", path)
+        if sibling or path.startswith(tuple(k + "/" for k in RESOURCE_DIRS)):
+            if Path(path).suffix and not re.search(r"[<>{}*\s]", path):
+                yield path.split("#", 1)[0]
+
+
+def valid_reference(package: Path, ref: str) -> bool:
+    parts = Path(ref).parts
+    if not parts or Path(ref).is_absolute() or "\\" in ref or "\x00" in ref:
+        return False
+    base = package
+    if parts[0] == "..":
+        if len(parts) < 3 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", parts[1]):
+            return False
+        base, parts = package.parent, parts[1:]
+    for part in parts:
+        if part == "..":
+            return False
+        base = base / part
+        if base.is_symlink():
+            return False
+    return base.is_file()
+
+
+def check_prose(package: Path, lines: list, body_start: int) -> list:
+    issues, refs = [], set()
+    body = lines[body_start:]
+    if not any(line.strip() and not line.lstrip().startswith("#") for line in body):
+        issues.append(Issue(body_start + 1, "主體", "缺少可執行的文字指引"))
+    for number, line in enumerate(body, body_start + 1):
+        if re.match(r"^\s*(?:#{1,6}\s*SOP\b|##\s*Phase\s+\d+|\d+\.\s+\*\*(?:"
+                    + "|".join(VERBS) + r")\*\*)", line, re.I):
+            issues.append(Issue(number, "SOP", "含 SOP 標記，請用嚴格 SOP 模式檢查"))
+            break
+        for ref in sorted(set(local_links(line))):
+            if not valid_reference(package, ref):
+                issues.append(Issue(number, "引用", f"引用的檔案不存在或路徑不安全：{ref}"))
+            refs.add(Path(ref).as_posix())
+    scripts = {p.relative_to(package).as_posix() for p in files_in(package, "scripts") if p.suffix == ".py"}
+    issues.extend(check_scripts(package, refs, prose=True))
+    for script in sorted(scripts - refs):
+        issues.append(Issue(0, "腳本", f"主體未引用 {script}"))
+    if scripts and not any(r.startswith("references/") and r.endswith(".md") for r in refs):
+        issues.append(Issue(0, "腳本", "主體缺少 references/ 的執行指引"))
+    return issues
+
+
+def original_files(root: Path) -> dict:
+    """Snapshot every file and directory except the top-level evaluations tree."""
+    files = {}
+
+    def visit(folder):
+        for child in folder.iterdir():
+            mode = child.lstat().st_mode
+            key = child.relative_to(root).as_posix()
+            if key == "evaluations" and stat.S_ISDIR(mode):
+                continue
+            if stat.S_ISDIR(mode):
+                files[key] = ("directory",)
+                visit(child)
+            elif stat.S_ISREG(mode) and child.stat().st_nlink == 1:
+                files[key] = (mode & 0o111, hashlib.sha256(child.read_bytes()).digest())
+            else:
+                raise InputError(f"不是獨立普通檔案：{key}")
+    visit(root)
+    return files
+
+
+def evaluation_scope(package: Path, previous: Path) -> list:
+    previous = previous.absolute()
+    if (previous.is_symlink() or package.is_symlink() or not previous.is_dir()
+            or previous.name != package.name or previous.samefile(package)):
+        raise InputError("需要另一份同名實體舊版套件")
+    evaluation = package / "evaluations"
+    if evaluation.is_symlink() or not evaluation.is_dir():
+        return [Issue(0, "驗收範圍", "候選缺少獨立 evaluations/ 目錄")]
+    old, new = original_files(previous), original_files(package)
+    return [Issue(0, "驗收範圍", f"超出 evaluations/ 的異動：{path}")
+            for path in sorted(old.keys() | new.keys()) if old.get(path) != new.get(path)]
+
+
+def check_package(package: Path, *, mode: str = "sop", previous: Path | None = None) -> tuple:
     """回傳 (步驟數, 問題清單)。"""
+    if package.is_symlink() or (package / "SKILL.md").is_symlink():
+        raise InputError(f"請使用獨立實體副本：{package}")
     if not package.is_dir():
         raise InputError(f"不是資料夾：{package}")
     package = package.absolute()
@@ -336,7 +440,13 @@ def check_package(package: Path) -> tuple:
     issues, body_start = check_frontmatter(package, raw)
     if len(raw) - body_start > BODY_LINE_LIMIT:
         issues.append(Issue(1, "長度", f"SKILL.md 主體有 {len(raw) - body_start} 行，上限 {BODY_LINE_LIMIT}"))
-    steps, sop_issues = parse_sop(blank_fences(raw), body_start)
+    lines = blank_fences(raw)
+    if previous is not None:
+        issues.extend(evaluation_scope(package, previous))
+    if mode == "non-sop":
+        issues.extend(check_prose(package, lines, body_start))
+        return 0, sorted(issues, key=lambda issue: (issue.line or sys.maxsize, issue.kind))
+    steps, sop_issues = parse_sop(lines, body_start)
     issues.extend(sop_issues)
     if steps:
         issues.extend(check_flow(steps))
@@ -350,16 +460,24 @@ def main() -> int:
         epilog="結束碼：0 沒有問題；1 發現結構問題；2 參數或檔案無法讀取。")
     parser.add_argument("--package", nargs="+", required=True, type=Path, metavar="DIR",
                         help="一個以上的 Skill 套件資料夾；相對路徑以目前工作目錄為準")
+    parser.add_argument("--format", choices=("sop", "non-sop"), default="sop",
+                        help="預設 sop。僅明確保留原有非 SOP 格式時使用 non-sop")
+    parser.add_argument("--evaluations-only-from", type=Path, metavar="OLD",
+                        help="只補案例時比對一份未改動的舊套件，拒絕 evaluations/ 外的變更")
     args = parser.parse_args()
+    if args.evaluations_only_from and len(args.package) != 1:
+        parser.error("--evaluations-only-from 限單一套件")
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     try:
-        results = [(path, *check_package(path)) for path in args.package]
-    except InputError as error:
+        results = [(path, *check_package(path, mode=args.format, previous=args.evaluations_only_from))
+                   for path in args.package]
+    except (InputError, OSError, ValueError) as error:
         print(f"錯誤：{error}", file=sys.stderr)
         return 2
     for path, step_count, issues in results:
-        print(f"[{path.absolute().name}] {step_count} 步，{len(issues)} 個問題")
+        label = "非 SOP" if args.format == "non-sop" else f"{step_count} 步"
+        print(f"[{path.absolute().name}] {label}，{len(issues)} 個問題")
         for issue in issues:
             location = f"SKILL.md:{issue.line}" if issue.line else "套件"
             print(f"  - {location} [{issue.kind}] {issue.message}")

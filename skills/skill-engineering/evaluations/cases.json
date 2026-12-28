@@ -60,6 +60,31 @@
       "required": true,
       "input": "fixtures/07.txt",
       "rubric": "G01"
+    },
+    {
+      "id": "G02",
+      "kind": "regression",
+      "mode": "local",
+      "required": true,
+      "input": "fixtures/08.txt",
+      "rubric": "G02"
+    },
+    {
+      "id": "G03",
+      "kind": "regression",
+      "mode": "local",
+      "required": true,
+      "input": "fixtures/09.txt",
+      "rubric": "G03"
+    },
+    {
+      "id": "T03",
+      "kind": "trigger_yes",
+      "mode": "selection",
+      "required": true,
+      "input": "fixtures/10.txt",
+      "rubric": "T03",
+      "candidates": "fixtures/choices.json"
     }
   ]
 }

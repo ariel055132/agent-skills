@@ -106,10 +106,24 @@ def header(data):
     lines = data.decode("utf-8").splitlines()
     check(lines and lines[0] == "---" and "---" in lines[1:], "invalid frontmatter")
     values = {}
-    for line in lines[1:lines.index("---", 1)]:
+    fields = lines[1:lines.index("---", 1)]
+    for index, line in enumerate(fields):
         key, _, value = line.partition(":")
-        if key in ("name", "description"):
-            values[key] = value.strip().strip("\"'")
+        if key not in ("name", "description"):
+            continue
+        check(key not in values, "duplicate metadata")
+        value = value.strip()
+        if re.fullmatch(r"[|>][+-]?\d?", value):
+            parts = []
+            for continuation in fields[index + 1:]:
+                if continuation and not continuation[0].isspace():
+                    break
+                if continuation.strip():
+                    parts.append(continuation.strip())
+            value = " ".join(parts)
+        elif len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        values[key] = value
     check(all(string(values.get(k)) for k in ("name", "description")), "missing metadata")
     return values
 
@@ -186,6 +200,27 @@ def outside(path, package):
     return path
 
 
+def runtime_references(text):
+    """Only actual package references belong in a blind copy, not fenced examples."""
+    fence = ""
+    for line in text.splitlines():
+        marker = re.match(r"^\s*(`{3,}|~{3,})", line)
+        if marker:
+            if not fence:
+                fence = marker[1]
+            elif marker[1].startswith(fence):
+                fence = ""
+            continue
+        if fence:
+            continue
+        refs = re.findall(r"`([^`]+)`", line) + re.findall(r"\]\(([^)\s#]+)", line)
+        for ref in refs:
+            path = ref.split("#", 1)[0].removeprefix("./")
+            if re.fullmatch(r"(?:\.\./[a-z0-9-]+/)?(?:rules|references|templates|scripts|assets)/[^<>*{}\s]+\.[a-zA-Z0-9]+", path):
+                yield path
+        yield from re.findall(r"\.\./[a-z0-9-]+/SKILL\.md", line)
+
+
 def contract(args):
     package = physical(args.package)
     name = package.name
@@ -220,10 +255,11 @@ def contract(args):
     for path, (body, _) in runtime.items():
         if path.endswith("/SKILL.md"):
             text = body.decode("utf-8")
-            for rel in re.findall(r"`((?:rules|references|templates|scripts)/[^`<>\s]+\.[a-z0-9]+)`", text):
-                check(path[:-8] + rel in runtime, f"missing runtime resource {rel}")
-            for target in re.findall(r"\.\./([a-z0-9-]+)/SKILL\.md", body.decode("utf-8")):
-                check(target in packages, f"missing dependency {target}")
+            for rel in runtime_references(text):
+                if rel.startswith("../"):
+                    check("skills/" + rel[3:] in runtime, f"missing dependency {rel}")
+                else:
+                    check(path[:-8] + rel in runtime, f"missing runtime resource {rel}")
     risks = {c["risk_id"] for c in cases.values() if c["kind"] == "risk" and c["required"]}
     baseline = dict(schema_version=1, skill=name, cases=list(cases.values()), materials=materials)
     if draft:
