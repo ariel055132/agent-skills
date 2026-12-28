@@ -1,0 +1,6 @@
+為 event-list 在 rules/entry.md 建立 RuleFile。同一步篩選報名時，場次代號必須是兩個大寫英文字母，且名額須是正整數。分別附具體正反例與理由。直接寫入規則檔，不改入口。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-list/SKILL.md": "---\nname: event-list\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **WRITE** 依輸入回覆 → 本流程完成"
+}

@@ -1,0 +1,8 @@
+更新 schedule 的 templates/item.json 這一組檔案。保留 title 及範例值「晨讀」，撤銷 code 改用數值欄位 seats 和填位 {{seats}}，範例為 10。只有 title、seats 兩鍵。請實際解析檢查。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "schedule/SKILL.md": "---\nname: schedule\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **WRITE** 依輸入回覆 → 本流程完成",
+  "schedule/templates/item.json": "{\"title\":\"{{title}}\",\"code\":\"{{code}}\"}",
+  "schedule/templates/item.example.json": "{\"title\":\"晨讀\",\"code\":\"slot-a\"}"
+}

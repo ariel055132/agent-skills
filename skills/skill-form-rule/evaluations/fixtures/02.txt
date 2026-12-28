@@ -1,0 +1,6 @@
+替 event-list 只寫兩個 RuleFile。匯入時代號必須全為大寫英文字母，寫進 rules/import.md。匯出時日期使用 YYYY-MM-DD，寫進 rules/export.md。每項都附具體正反例及理由。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-list/SKILL.md": "---\nname: event-list\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **WRITE** 依輸入回覆 → 本流程完成"
+}

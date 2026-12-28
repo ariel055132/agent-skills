@@ -1,0 +1,1 @@
+為 Skill 只撰寫 templates 下的 JSON 骨架和同名完整範例，確認試填後的型別。

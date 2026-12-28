@@ -1,0 +1,6 @@
+替 schedule 做一組樣板。只知道要交付活動資料，目前尚未決定輸出檔案格式、欄位或範例。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "schedule/SKILL.md": "---\nname: schedule\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **WRITE** 依輸入回覆 → 本流程完成"
+}

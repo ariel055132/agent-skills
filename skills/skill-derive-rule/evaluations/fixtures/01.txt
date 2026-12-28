@@ -1,0 +1,6 @@
+替 event-check 的 Phase 1 步驟 3 加入規則並接回流程。規則檔用 rules/entry.md。場次代號僅接受兩個大寫英文字母，附具體正反例。沿用既有成果時直接檢視。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-check/SKILL.md": "---\nname: event-check\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 來源與操作 → 工作資料\n2. **CHECK** 是否沿用既有成果\n   - 沿用 → Phase 1 步驟 4\n   - 重做 → Phase 1 步驟 3\n3. **THINK** 依工作資料審核場次代號 → 成果\n4. **WRITE** 顯示成果供檢視 → 檢視稿\n\n## Phase 2：確認交付\n\n1. **ASK** 是否重做 → 取得答案後前往 Phase 2 步驟 2\n2. **CHECK** 是否要求重做\n   - 是 → Phase 1 步驟 3\n   - 否 → Phase 2 步驟 3\n3. **WRITE** 交付檢視稿 → 本流程完成"
+}

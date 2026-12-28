@@ -1,0 +1,7 @@
+請在 event-list/rules/summary.md 只取消固定結論數量及其例子，保留每個結論附資料行號的要求與正反例。勿新增限制或改入口。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-list/SKILL.md": "---\nname: event-list\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **WRITE** 依輸入回覆 → 本流程完成",
+  "event-list/rules/summary.md": "# 摘要要求\n\n## Rule 1 - 標出來源\n- 每個結論都要附資料行號。\n\n### Good Example\n- 「延後，見第 4 行」可定位。\n\n### Bad Example\n- 「延後」缺少行號。\n\n## Rule 2 - 結論數量\n- 固定寫三點。\n\n### Good Example\n- 列出三點，符合數量。\n\n### Bad Example\n- 只有兩點，未滿三點。"
+}

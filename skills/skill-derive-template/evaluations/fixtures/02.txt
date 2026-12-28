@@ -1,0 +1,6 @@
+請評估 event-card 的 Phase 1 步驟 2 是否適合抽出檔案樣板。只要求評估標題是否貼切，未約定固定章節、欄位或產出檔案。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-card/SKILL.md": "---\nname: event-card\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 標題與對象 → 資料\n2. **THINK** 判斷標題是否貼切 → 建議\n3. **WRITE** 回覆建議 → 本流程完成"
+}

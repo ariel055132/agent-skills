@@ -1,0 +1,8 @@
+為 event-card 的 Phase 1 步驟 3 抽取檔案格式並接回。固定第一行「# 活動」，空行後填活動名稱，範例用「晨讀」。沿用現有骨架，缺少對應範例就補齊，保留原本的來源判準和交付位置。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-card/SKILL.md": "---\nname: event-card\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 提供的活動資料 → 輸入\n2. **READ** `rules/source.md` → 取材要求\n3. **WRITE** 依取材要求及輸入寫入 `out/card.md`，第一行為「# 活動」，空行後寫活動名稱 → 本流程完成",
+  "event-card/templates/card.md": "# 活動\n\n{{name}}",
+  "event-card/rules/source.md": "# 取材\n\n## Rule 1 - 只使用已有的名稱\n- 只採用輸入列出的活動名稱。\n\n### Good Example\n- 輸入晨讀，填晨讀，名稱相符。\n\n### Bad Example\n- 輸入晨讀，填夜遊，自行新增名稱。"
+}
