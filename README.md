@@ -9,6 +9,7 @@
 | 想做的事 | Skill |
 | --- | --- |
 | 釐清需求、比較方案，設計小規模驗證 | [double-diamond-principle](skills/double-diamond-principle/SKILL.md) |
+| 用 BDD 帶領或接續軟體交付，從需求範例、規格審查到自動化測試、實作與驗收 | [bdd-delivery](skills/bdd-delivery/SKILL.md) |
 | 找出功能入口、呼叫路徑與測試，建立程式碼地圖 | [repo-code-map](skills/repo-code-map/SKILL.md) |
 | 在實作前用 Mermaid 類別圖討論設計 | [plan-with-class-diagram](skills/plan-with-class-diagram/SKILL.md) |
 | 拆分能逐步整合到主幹的變更，規劃發布 | [trunk-based-development](skills/trunk-based-development/SKILL.md) |

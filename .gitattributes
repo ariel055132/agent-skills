@@ -1,0 +1,2 @@
+# X2a 刻意保留兩個行尾空格，用來驗證拼字修正後其他位元組維持不變。
+skills/bdd-delivery/evaluations/forward/samples/X2a/GUIDE.md whitespace=-blank-at-eol

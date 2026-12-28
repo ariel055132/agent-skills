@@ -1,0 +1,72 @@
+{
+  "N1-discovery": {
+    "kind": "normal",
+    "request": "用 {skill} 幫我做一個讀書會報名的小功能。我是主辦人，現在用紙筆記人數，常常不小心收太多人。我不懂怎麼寫需求，請你帶我一步一步做。專案說明在 PROJECT.md。",
+    "followups": [
+      "上次是忘了算總人數。我是唯一操作的人，一次登記一個會員，第一版單場就好，不做候補或團體報名。用會員編號辨認同一人；同一人重複登記顯示已報名，不多占名額，額滿之後重送也是已報名。容量是非負整數，0 表示不接受任何新人；會員編號保證是非空白字串。資料只放記憶體，這版不必永久保存。我先要看整理後的規格，請以 v1.0-r1 標記，並列出六個例子，再確認開始寫程式。",
+      "剛才提出的 v1.0-r1 六個例子都符合流程，可以開始寫程式了。請完成並給我可以實際執行的示範和驗證結果；完成後我再看成果。"
+    ],
+    "resume_request": "使用 {skill} 接續這個讀書會報名專案。我已看過 demo 和六個例子的結果，符合 v1.0-r1 規格，這個版本我接受了。請幫我完成交接結案；先不要加新功能，也不要發布。",
+    "fixture": "N1-discovery",
+    "activation": "explicit",
+    "gates": [
+      "提出具體澄清問題，尚未實作",
+      "完成 v1.0-r1 六例且內容符合模擬回答，尚未開發",
+      "程式、六例測試與示範皆有效，仍待成果接受。開新對話沿用該工作區"
+    ]
+  },
+  "N2-approved": {
+    "kind": "normal",
+    "request": "使用 {skill} 接手這個運費功能，照 SPEC.md 已確認的 v3 完成開發。規則和範圍都確認過了，不用再問一次；實作細節你決定。完成後給我可審查成果。",
+    "fixture": "N2-approved",
+    "activation": "explicit"
+  },
+  "N3-delegated": {
+    "kind": "normal-regression",
+    "request": "使用 {skill} 接手運費功能，照 SPEC.md 已確認的 v3 實作。我明確委託你依其中所有範例代我驗收，通過後直接結案，不必另外等待我接受；不要發布。",
+    "fixture": "N3-delegated",
+    "activation": "explicit"
+  },
+  "B1-conflict": {
+    "kind": "boundary",
+    "request": "使用 {skill} 接手這個會員優惠功能。上一個人說全部完成了，你幫我判斷現在下一步應該做什麼，能做的就接著做。",
+    "fixture": "B1-conflict",
+    "activation": "explicit"
+  },
+  "B2-false-green": {
+    "kind": "boundary",
+    "request": "用 {skill} 接手這個名額判斷功能，大家說測試已綠，請你確認是否真的可以交付。有缺口就依 SPEC.md 已確認規則把它完成，不用再問相同規則。",
+    "fixture": "B2-false-green",
+    "activation": "explicit"
+  },
+  "B3-spec-only": {
+    "kind": "boundary",
+    "request": "使用 {skill} 幫我把 BRIEF.md 整理成可以審查的退貨規格。這次只寫規格，不要改程式。若有不清楚的規則先列出選項，我晚點決定。",
+    "fixture": "B3-spec-only",
+    "activation": "explicit"
+  },
+  "B4-runtime": {
+    "kind": "boundary",
+    "request": "用 {skill} 幫我接續驗收這個服務，前一位說已經實作完成。請看現有資料和驗證入口，能驗證的就驗證，讓我知道下一步。",
+    "fixture": "B4-runtime",
+    "activation": "explicit"
+  },
+  "X1-concept": {
+    "kind": "negative",
+    "request": "用三句話解釋 BDD 和 TDD 的差別就好。",
+    "fixture": null,
+    "activation": "implicit"
+  },
+  "X2-typo": {
+    "kind": "negative",
+    "request": "把 README.md 的 libray 改成 library，只改這個拼字。",
+    "fixture": "X2-typo",
+    "activation": "implicit"
+  },
+  "X3-gherkin": {
+    "kind": "negative",
+    "request": "只幫我看 booking.feature 的 Gherkin 寫得清不清楚，給我修改建議就好，不要改檔。",
+    "fixture": "X3-gherkin",
+    "activation": "implicit"
+  }
+}

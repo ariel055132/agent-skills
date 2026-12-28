@@ -2,6 +2,12 @@
 
 下列授權各自適用於所列來源。各套件的來源文件保留了查閱範圍、採用內容與改寫說明。
 
+## BDD 專案領航
+
+[bdd-delivery](skills/bdd-delivery/SKILL.md) 參考 Dan North、Gojko Adzic、Matt Wynne、Seb Rose、Ham Vocke 的文章及 Cucumber 官方文件。各篇作者、連結和採用主題見[研究依據](skills/bdd-delivery/references/research.md)。Cucumber 網站原始碼與文件可查閱[網站倉庫及其 MIT 授權](https://github.com/cucumber/website/blob/main/LICENSE)。
+
+本套件以繁體中文整理協作、範例映射、規格表達與測試實務，自行設計 P0–P6、AI 協作判準與合成範例。關於自動化證據能否判斷需求選擇的討論，是本套件綜合測試限制所作的推論。套件未收錄原文圖表、教學程式或原作情境。
+
 ## Double Diamond
 
 [double-diamond-principle](skills/double-diamond-principle/SKILL.md) 依 Design Council 的 [Framework for Innovation](https://www.designcouncil.org.uk/resources/framework-for-innovation/) 與 [The Double Diamond](https://www.designcouncil.org.uk/resources/the-double-diamond/) 整理。原作採 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) 授權。

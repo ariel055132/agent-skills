@@ -1,0 +1,4 @@
+interface:
+  display_name: "BDD 專案領航"
+  short_description: "從需求訪談與行為規格到測試開發，依專案證據判斷下一步並安排成果審查"
+  default_prompt: "使用 $bdd-delivery 接手這個專案，判斷目前階段，訪談必要需求，依行為規格逐步完成開發與驗收。"
