@@ -1,0 +1,6 @@
+請直接將 digit-total 的 Phase 1 步驟 2 抽成 scripts/total.py 並接回 SOP。只用標準函式庫，必填 --text 接收原文，成功只印 ASCII 數字的個數，回傳 0。空字串為 0，缺參數時回傳非零且有診斷。例子「A1２3」是 2。保留原有回覆目的，失敗時須回報，不能把錯誤當成 0。請完成實測及銜接。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "digit-total/SKILL.md": "---\nname: digit-total\ndescription: 統計 ASCII 數字數量。\n---\n\n# SOP\n\n## Phase 1：回覆結果\n\n1. **READ** 使用者提供的資料 → 輸入資料\n2. **THINK** 計算輸入資料中 ASCII 數字的個數 → 數字個數\n3. **WRITE** 回覆數字個數 → 本流程完成"
+}

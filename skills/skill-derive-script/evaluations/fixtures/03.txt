@@ -1,0 +1,6 @@
+請把 two-counts 裡面「計數」的那一步抽成 Python，沒有其他資訊，若無法唯一判斷先指出缺項。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "two-counts/SKILL.md": "---\nname: two-counts\ndescription: 統計行數和字元數。\n---\n\n# SOP\n\n## Phase 1：回覆統計\n\n1. **READ** 使用者的文字 → 原文\n2. **THINK** 計數原文的行數 → 行數\n3. **THINK** 計數原文的字元數 → 字元數\n4. **WRITE** 回覆兩個統計值 → 本流程完成"
+}

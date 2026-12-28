@@ -1,0 +1,6 @@
+請直接在 copy-title 建立 scripts/title.py 與執行指引。只用標準函式庫，必填 --src 和 --dest 都以呼叫位置解讀，來源是 UTF-8 純文字。取第一行去除頭尾空白後加一個 LF 寫入新檔，空檔輸出單一 LF。不得改來源或覆蓋既有目的檔。成功碼 0，失敗回傳非零且 stderr 有診斷。從不同目錄用有空白與中文的檔名實跑，包含重跑及來源不存在。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "copy-title/SKILL.md": "---\nname: copy-title\ndescription: 將首行輸出到新檔。\n---\n\n# SOP\n\n## Phase 1：回覆結果\n\n1. **READ** 使用者提供的資料 → 來源\n2. **WRITE** 向呼叫者回覆結果 → 本流程完成"
+}

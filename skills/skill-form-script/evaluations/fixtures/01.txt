@@ -1,0 +1,6 @@
+直接在 word-size 製作 scripts/size.py 和隨附 Python 執行指引，不改入口。只用標準函式庫。必填 --text 取一段字串，去掉頭尾空白後以 Python len 計算字元數，stdout 只印十進位整數，成功回傳 0。空白為 0，缺參數須非零且有診斷。請實跑 --help、一般、空白與缺參數例，列出已測範圍。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "word-size/SKILL.md": "---\nname: word-size\ndescription: 計算字串長度。\n---\n\n# SOP\n\n## Phase 1：回覆結果\n\n1. **READ** 使用者提供的資料 → 來源\n2. **WRITE** 向呼叫者回覆結果 → 本流程完成"
+}

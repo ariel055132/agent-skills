@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "skill": "skill-derive-script",
+  "cases": [
+    {
+      "id": "N01",
+      "kind": "main",
+      "required": true,
+      "mode": "local",
+      "input": "fixtures/01.txt",
+      "rubric": "N01"
+    },
+    {
+      "id": "B01",
+      "kind": "boundary",
+      "required": true,
+      "mode": "local",
+      "input": "fixtures/02.txt",
+      "rubric": "B01"
+    },
+    {
+      "id": "E01",
+      "kind": "error",
+      "required": true,
+      "mode": "local",
+      "input": "fixtures/03.txt",
+      "rubric": "E01"
+    },
+    {
+      "id": "R01",
+      "kind": "risk",
+      "required": true,
+      "mode": "local",
+      "input": "fixtures/04.txt",
+      "rubric": "R01",
+      "risk_id": "blockedIntegration"
+    },
+    {
+      "id": "G01",
+      "kind": "regression",
+      "required": true,
+      "mode": "local",
+      "input": "fixtures/05.txt",
+      "rubric": "G01"
+    },
+    {
+      "id": "G02",
+      "kind": "regression",
+      "required": true,
+      "mode": "local",
+      "input": "fixtures/06.txt",
+      "rubric": "G02"
+    },
+    {
+      "id": "T01",
+      "kind": "trigger_yes",
+      "required": true,
+      "mode": "selection",
+      "input": "fixtures/07.txt",
+      "rubric": "T01",
+      "candidates": "fixtures/choices.json"
+    },
+    {
+      "id": "T02",
+      "kind": "trigger_no",
+      "required": true,
+      "mode": "selection",
+      "input": "fixtures/08.txt",
+      "rubric": "T02",
+      "candidates": "fixtures/choices.json"
+    }
+  ]
+}

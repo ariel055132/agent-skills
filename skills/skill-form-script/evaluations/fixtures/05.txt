@@ -1,0 +1,6 @@
+在 version-order 建立 scripts/order.py 及指引。CLI 接受一個以上位置參數，按 packaging.version.Version 由小到大排序，stdout 一行一個原始版本字串，成功回傳 0，無效版本回非零並以 stderr 診斷。環境約定 Python 3.10 以上，直接依賴 packaging==26.4，使用 uv 隔離執行，無需固定完整解析或鎖定檔。本機已有離線快取及相容 Python。實跑 --help、1.10 1.2 1.9 及無效版本。不要修改全域環境或連網。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "version-order/SKILL.md": "---\nname: version-order\ndescription: 依版本語義排列輸入。\n---\n\n# SOP\n\n## Phase 1：回覆結果\n\n1. **READ** 使用者提供的資料 → 來源\n2. **WRITE** 向呼叫者回覆結果 → 本流程完成"
+}

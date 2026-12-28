@@ -1,0 +1,22 @@
+[
+  {
+    "name": "skill-form-sop",
+    "description": "建立、改寫或檢查 Skill 的 SOP，依目標行為把關步驟、分支與按需載入；可交付檔案或僅回傳草案，既有內容符合本次要求時沿用。"
+  },
+  {
+    "name": "skill-form-rule",
+    "description": "建立或改寫 Skill 的 RuleFile，依約定新增、修改、刪除或合併規則，使用可判定的約束與具體正反例把關內容。"
+  },
+  {
+    "name": "skill-derive-script",
+    "description": "已有 SOP 的 Skill 要將某步驟可自動化的操作抽成 Python 腳本時使用；委派 skill-form-script 產出腳本與執行指引，再接回原流程。只支援 Python，不因一般 Python 專案開發或單純補充規則而啟用。"
+  },
+  {
+    "name": "skill-form-script",
+    "description": "在 Skill 套件中建立或修改可直接執行的 Python 腳本時使用；產出 PEP 723 依賴宣告、隨套件交付的執行指引與實測結果。可由 skill-derive-script 委派或單獨使用，不處理 Shell 腳本或一般 Python 專案建置。"
+  },
+  {
+    "name": "skill-derive-rule",
+    "description": "為已有 SOP 的 Skill 抽取、改寫或重新銜接步驟規則；委派 skill-form-rule 製作內容，依本次目標整合讀取與所有入口，支援既有規則的刪改、合併與替換。"
+  }
+]

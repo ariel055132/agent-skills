@@ -1,0 +1,8 @@
+請把 keep-length 的 Phase 1 步驟 2 接到 Python。保留現有呼叫契約，優先沿用可用資源。必填 --text，回覆未修剪的 Python 字串長度，輸入「 abc 」應為 5。缺參數時以非零碼及診斷回報，不能假造結果。實測後接回 SOP。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "keep-length/SKILL.md": "---\nname: keep-length\ndescription: 計算含空白的字元數。\n---\n\n# SOP\n\n## Phase 1：回覆結果\n\n1. **READ** 使用者提供的資料 → 輸入資料\n2. **THINK** 計算原文不經修剪的字元數 → 字元數\n3. **WRITE** 回覆字元數 → 本流程完成",
+  "keep-length/scripts/size.py": "# /// script\n# requires-python = \">=3.9\"\n# dependencies = []\n# ///\nimport argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description=\"Count characters.\")\n    parser.add_argument(\"--text\", required=True)\n    print(len(parser.parse_args().text))\n\n\nif __name__ == \"__main__\":\n    main()",
+  "keep-length/references/python-runtime.md": "# 執行指引\n\n使用 Python 3.9 以上標準函式庫，以 python3 連同套件內 scripts/size.py 的絕對路徑和必填參數 --text 原文執行。資料作為單一引數。成功時結束碼 0，stdout 是含空白的字元數。缺參數時結束碼非零，診斷送到 stderr，不提供計數。"
+}

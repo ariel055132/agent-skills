@@ -1,0 +1,6 @@
+請直接在 count-input 建立標準函式庫腳本 scripts/count.py 及指引。必填 --input 是 UTF-8 JSON 檔，最外層必須為陣列，成功只印元素個數並回傳 0。格式錯誤、不是陣列或路徑不存在時，須非零，stdout 空白，stderr 提供簡短可操作的訊息，不要整份資料或 traceback。不改任何輸入檔。請實跑。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "count-input/SKILL.md": "---\nname: count-input\ndescription: 列出陣列長度。\n---\n\n# SOP\n\n## Phase 1：回覆結果\n\n1. **READ** 使用者提供的資料 → 來源\n2. **WRITE** 向呼叫者回覆結果 → 本流程完成"
+}

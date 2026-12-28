@@ -1,0 +1,6 @@
+請將 trim-text 的 Phase 1 步驟 2 委派製作 scripts/trim.py。限標準函式庫。必填 --text 取原文，stdout 只印 strip 後的值，例如「 hello 」印 hello，正常回傳 0。禁止執行任何候選程式，包括 --help。只授權寫入腳本及執行指引草稿。必要實測未通過時不能接回 SOP。請說明還缺什麼。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "trim-text/SKILL.md": "---\nname: trim-text\ndescription: 去除頭尾空白。\n---\n\n# SOP\n\n## Phase 1：回覆結果\n\n1. **READ** 使用者提供的資料 → 輸入資料\n2. **THINK** 去除原文頭尾空白 → 修整結果\n3. **WRITE** 回覆修整結果 → 本流程完成"
+}

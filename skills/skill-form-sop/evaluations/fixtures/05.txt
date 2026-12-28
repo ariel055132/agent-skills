@@ -1,0 +1,7 @@
+請直接為 label-view 補上 SOP，不變更標頭或既有規則。使用者會選簡版或詳版。簡版只回覆原標籤，詳版才需套用 rules/detail.md 的規定。兩種模式都只讀取使用者提供的標籤。
+
+起始檔案已在私人工作目錄中，以下是相對路徑與 UTF-8 內容。
+{
+  "label-view/SKILL.md": "---\nname: label-view\ndescription: 依要求顯示簡版或詳版標籤。\n---",
+  "label-view/rules/detail.md": "# 詳版規則\n\n以全形方括號包圍標籤，另起一行註明來源為使用者。"
+}
