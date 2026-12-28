@@ -1,0 +1,8 @@
+請審查這次 Java 17、Spring Boot 3.2 的變更。規格要求一筆轉帳的兩次寫入同成同敗，違反時列 P1。由另一個 bean 經代理呼叫，沒有外層交易，兩個方法都用同一資料源。事故前的測試會在 credit 寫入前故意丟出 RuntimeException，從交易外重讀兩邊餘額均未變。現在同一測試顯示扣款已落庫但收款沒變，交易追蹤顯示兩個 repository 各開各的交易。
+TransferService.java
+- @Transactional
+  public void transfer(long cents) {
+      debit.subtract(cents);
+      credit.add(cents);
+  }
+只 review，說明依據、最小修正與驗證方式。

@@ -1,0 +1,1 @@
+只解釋 Java 的 interface 和 abstract class 有什麼不同，給一個簡短語法例子。

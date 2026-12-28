@@ -1,0 +1,5 @@
+請審查下面訊息是否符合 Conventional Commits 1.0.0，提供修正版並區分語法與可驗證的語意。目前只有訊息，沒有 diff、設定或 repo。
+
+feat(api):drop the old ping route
+
+breaking change: use /health instead of /ping

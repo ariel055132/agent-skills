@@ -1,0 +1,6 @@
+以下是兩個已確認互相獨立的改動，請判斷要如何分批，為每批寫一行英文 Conventional Commit，不要執行。專案要求每筆只有一個目的，scope 採模組名稱。
+模組 search，新增使用者可選的篩選功能
++ if query.in_stock: results = [r for r in results if r.stock > 0]
+模組 docs，修正 README 的錯字
+- instal
++ install

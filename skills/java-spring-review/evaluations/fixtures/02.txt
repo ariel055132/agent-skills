@@ -1,0 +1,6 @@
+請 review 這次唯一的差異。Java 17、Spring Boot 3.2，規格要求兩次記帳原子完成。入口是外部經代理呼叫的 LedgerService.post，同一資料來源，兩個 repository 都加入現有交易。原本的 addPair 沒有獨立交易需求，僅有 post 這個呼叫者，例外往外傳。這次整合測試令 addSecond 丟 RuntimeException，交易外讀回兩表均無新增，交易追蹤顯示同一個交易。只評估這次變更是否破壞原子性。
+LedgerService.java
+  @Transactional
+  public void post() { addPair(); }
+- @Transactional
+  public void addPair() { entries.addFirst(); entries.addSecond(); }

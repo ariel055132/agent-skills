@@ -1,0 +1,18 @@
+請只依 index 寫一筆英文 Conventional Commit。scope 用 cart。專案沒有訊息檢查工具。完整的兩份差異如下。
+
+git diff --cached
+--- a/cart.py
++++ b/cart.py
+@@ -1,2 +1,2 @@
+ def total(items):
+-    return sum(i.price for i in items)
++    return sum(i.price * i.quantity for i in items)
+商品數量一向應計入總額，這次要排除少算的錯誤。
+
+git diff
+--- a/cart.py
++++ b/cart.py
+@@ -2,1 +2,3 @@
+     return sum(i.price * i.quantity for i in items)
++def export_csv(items):
++    return render_csv(items)

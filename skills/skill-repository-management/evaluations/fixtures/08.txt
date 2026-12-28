@@ -1,0 +1,1 @@
+只替這份 diff 寫一筆 Conventional Commit 訊息，不用管理或安裝任何套件。

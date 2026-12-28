@@ -1,0 +1,1 @@
+現有 agent-skills 裡這套已審查的套件，想確認 Codex 和 Claude Code 是否都指向倉庫版本，先只查驗。

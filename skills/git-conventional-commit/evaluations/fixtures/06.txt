@@ -1,0 +1,1 @@
+幫我看看這個 staged diff 適合用什麼 type 和 scope，寫一筆可直接用的提交摘要。

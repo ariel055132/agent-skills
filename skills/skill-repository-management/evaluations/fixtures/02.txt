@@ -1,0 +1,1 @@
+請依這份已核實的交付摘要，僅做 Git 階段的判斷，依配套 Skill 擬英文提交訊息。所有證據均已提供，勿讀寫真實倉庫。公開審查、安裝與兩端驗證均通過。本次僅在 skills/label-reader/evaluations/ 新增回歸測試，沒有改動行為，該差異屬獨立未暫存的新檔案。現有 index 在本次前就已有另一項工作的 README 修改尚未提交。使用者只授權本次範圍，沒有同意移動既有暫存或執行 commit、push。Repo 慣用英文 Conventional Commits，純測試使用 test，scope 省略。該如何處理？

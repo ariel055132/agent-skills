@@ -1,0 +1,9 @@
+請審查 Java 17、Spring Boot 3.2 的這一筆 diff。契約要求倉庫拒絕保留時必須回 HTTP 409。既有全域 handler 已將 OutOfStock 映射成 409，其他方法不變。拒絕保留時測試觀測由 409 變成 200，reserve 不做其他寫入。
+StockController.java
+  public ResponseEntity<Void> hold() {
+-     stock.reserve();
++     try { stock.reserve(); }
++     catch (OutOfStock ex) { log.info("sold out"); }
+      return ResponseEntity.ok().build();
+  }
+只需指出影響與最小修正和測試。

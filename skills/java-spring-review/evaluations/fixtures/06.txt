@@ -1,0 +1,1 @@
+審查這個 Spring Boot PR，確認調整 repository 交易邊界後有無資料一致性問題，先不要改碼。

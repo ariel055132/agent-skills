@@ -1,0 +1,3 @@
+要合併成一筆英文 squash，scope 是 cli。唯一公開變更如下，使用者原本可用 --out，現在只接受 --output，舊參數必定報錯。請寫完整 Conventional Commit 與遷移資訊。專案未另訂 type 或格式，不需動 Git。
+- parser.add_argument("--out")
++ parser.add_argument("--output")

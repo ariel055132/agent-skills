@@ -1,0 +1,18 @@
+[
+  {
+    "name": "java-spring-review",
+    "description": "審查 Java／Spring Boot 程式碼、diff 或 PR，依專案版本與規範找出正確性、交易、安全及可維護性問題，說明原因、最小修正與驗證方式。適用於要求 Spring code review、規範檢查或透過審查改善寫法；不因一般 Java 問答或單純功能實作而啟動全面審查。"
+  },
+  {
+    "name": "git-conventional-commit",
+    "description": "依 Conventional Commits 1.0.0 與專案慣例，根據 diff 撰寫或審查 Git commit message，並在使用者要求提交時執行 commit。適用於 type／scope 判定、breaking change 標記及 squash 訊息整理；不因一般 Git 操作或程式碼修改而自動啟用。"
+  },
+  {
+    "name": "skill-repository-management",
+    "description": "管理 agent-skills 中供 Codex 和 Claude Code 共用的套件。用於審查能否公開、納入或更新已驗收的 Skill、安裝與核對兩端入口、準備 Git 暫存及建議訊息。可由製作流程委派或直接使用。單純設計 Skill、診斷輸出品質或一般 Git 工作由各自的流程處理。"
+  },
+  {
+    "name": "trunk-based-development",
+    "description": "跨專案評估、導入或實踐 Trunk-Based Development：辨識共同主幹、拆分可整合的小步變更，處理短期分支、CI、功能旗標與發布維護。適用於使用者要求主幹開發，或專案已採此流程的整合任務；不因一般 Git 操作、單次 commit message 或任意程式修改而自動改造分支策略。"
+  }
+]
