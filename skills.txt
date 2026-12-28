@@ -1,5 +1,6 @@
 double-diamond-principle
 git-conventional-commit
+java-spring-review
 plan-with-class-diagram
 repo-code-map
 skill-derive-rule

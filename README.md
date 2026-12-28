@@ -12,6 +12,7 @@
 | 找出功能入口、呼叫路徑與測試，建立程式碼地圖 | [repo-code-map](skills/repo-code-map/SKILL.md) |
 | 在實作前用 Mermaid 類別圖討論設計 | [plan-with-class-diagram](skills/plan-with-class-diagram/SKILL.md) |
 | 拆分能逐步整合到主幹的變更，規劃發布 | [trunk-based-development](skills/trunk-based-development/SKILL.md) |
+| 審查 Java 與 Spring Boot 變更，找出缺陷並提出最小修正與驗證方式 | [java-spring-review](skills/java-spring-review/SKILL.md) |
 | 依實際差異與專案慣例撰寫或審查提交訊息 | [git-conventional-commit](skills/git-conventional-commit/SKILL.md) |
 
 試用範例

@@ -14,6 +14,10 @@
 
 本套件將規範改寫為繁體中文決策表與操作步驟，另撰範例並補充工具和專案慣例。詳見[規範與延伸資料](skills/git-conventional-commit/references/sources.md)。
 
+## Java 與 Spring Boot 審查
+
+[java-spring-review](skills/java-spring-review/SKILL.md) 參考 Spring Boot、Spring Framework、Spring Data JPA 與 Spring Security 官方文件，整理程式審查時的檢查項目。各主題的文件連結與版本核對方式見[來源與版本使用方式](skills/java-spring-review/references/sources.md)。
+
 ## Trunk Based Development
 
 [trunk-based-development](skills/trunk-based-development/SKILL.md) 參考 Paul Hammant 與其他貢獻者維護的 [Trunk Based Development](https://trunkbaseddevelopment.com/)，將小步整合、短期分支與發布維護等實務整理為判斷流程。詳見[章節與採用範圍](skills/trunk-based-development/references/sources.md)。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Java / Spring Boot Review"
+  short_description: "審查 Java 與 Spring Boot 程式碼，提供具證據的問題與改善範例"
+  default_prompt: "請使用 $java-spring-review 審查目前的變更，依專案版本與規範列出問題、原因、最小修正方式及驗證建議。"
