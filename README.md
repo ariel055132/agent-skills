@@ -39,9 +39,12 @@
 
 ## Codex 個人全域規則
 
-要讓 Codex 在改單前判斷哪些變更需要先確認，請將[開發前規劃範本](templates/codex/global/AGENTS.pre-development-planning.md)的 Markdown 原文整份追加到工作電腦的 `~/.codex/AGENTS.md`，保留既有規則。若已設定 `CODEX_HOME`，請使用該目錄下的 `AGENTS.md`。
+選用下列範本，將 Markdown 原文整份追加到工作電腦的 `~/.codex/AGENTS.md`，保留既有規則。兩份可併用。若已設定 `CODEX_HOME`，請使用該目錄下的 `AGENTS.md`。
 
-範本只規範工作流程，不會自動切換 Plan Mode。`scripts/skills.py` 不會安裝這份範本。倉庫根目錄的 [AGENTS.md](AGENTS.md) 是本倉庫的維護指南。
+- [開發前規劃](templates/codex/global/AGENTS.pre-development-planning.md)讓 Codex 在改單前判斷哪些變更需要先確認，不會自動切換 Plan Mode。
+- [持續改善](templates/codex/global/AGENTS.continuous-improvement.md)讓 Codex 從錯誤中主動提出規則，經你確認後才更新指定的檔案。全域規則可跨專案生效，各專案的檔案不會自動同步。
+
+`scripts/skills.py` 不會安裝這些範本。倉庫根目錄的 [AGENTS.md](AGENTS.md) 是本倉庫的維護指南。
 
 ## 在同一台 Mac 共用一份 Skills
 
