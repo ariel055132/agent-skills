@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill",
+    "cases"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "skill": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "fixture": {
+      "type": "string",
+      "pattern": "^fixtures/([a-zA-Z0-9_-][a-zA-Z0-9._-]*/)*[a-zA-Z0-9_-][a-zA-Z0-9._-]*$"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "mode",
+        "required",
+        "input",
+        "rubric"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_-]*$"
+        },
+        "kind": {
+          "enum": [
+            "main",
+            "boundary",
+            "error",
+            "trigger_yes",
+            "trigger_no",
+            "risk",
+            "regression"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "local",
+            "mock",
+            "service",
+            "selection",
+            "native"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "input": {
+          "$ref": "#/$defs/fixture"
+        },
+        "rubric": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_-]*$"
+        },
+        "risk_id": {
+          "$ref": "#/$defs/key"
+        },
+        "environment": {
+          "$ref": "#/$defs/key"
+        },
+        "platform": {
+          "enum": [
+            "codex",
+            "claude-code"
+          ]
+        },
+        "candidates": {
+          "$ref": "#/$defs/fixture"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "risk"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "risk_id"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "risk_id"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "service"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "environment"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "environment"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "selection"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "candidates"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "candidates"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "platform"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "platform"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "trigger_yes",
+                  "trigger_no"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "selection",
+                  "native"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "mode": {
+                "enum": [
+                  "local",
+                  "mock",
+                  "service"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

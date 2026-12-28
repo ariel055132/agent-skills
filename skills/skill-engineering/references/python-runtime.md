@@ -1,6 +1,6 @@
 # 腳本執行指引
 
-`scripts/` 的兩支腳本都只用 Python 標準函式庫，只讀取檔案，不產生或修改任何內容，相同輸入可以重跑。版本需求以腳本開頭的 `# /// script` 區塊為準。
+`scripts/` 的腳本都只用 Python 標準函式庫。只有 prepare 會建立指定的私人執行副本，其餘命令唯讀。版本需求以腳本開頭的 `# /// script` 區塊為準。
 
 ## 執行
 
@@ -37,3 +37,37 @@ python3 "<本 Skill 目錄>/scripts/check_skill_package.py" --package "<Skill �
 | 2 | 參數錯誤，或檔案無法讀取 | 依 stderr 修正輸入後重跑 |
 
 Python 無法啟動、未預期的 traceback 或其他結束碼都視為沒有取得結果，不能當成檢查通過。
+
+## 評分材料與執行紀錄
+
+使用已審查的 `scripts/check_evaluations.py`。僅處理當次授權的實體目錄，路徑使用實體絕對路徑（不含連結或上層跳轉）。先在所有倉庫和 skills/ 以外建僅本人可讀的全新工作區。控制資料與執行區分離。不要讓執行者讀到下列命令中的控制資料。
+
+1. **建立材料。** 每套目標的 `evaluations/` 包含 README.md、cases.json、rubric.md 和 fixtures/。格式見 `cases.schema.json`，僅驗第一版固定欄位。每個 id 對應唯一的同名 rubric 值和「## ID」判準段落，寫出必要證據和禁止行為。所有測資都要被引用，使用中性英文檔名。單案 input 為一份合成輸入，可包含多段文本。盲選 candidates 為 JSON 陣列，至少兩個不同的名稱和描述物件，鍵為 name、description，使用當次真實描述，並允許都不選。service 指定已獲授權的 environment 代號。風險以 risk_id 連回計畫。原生測試以 native 另列同平台必要正反案。
+2. **比對核准範圍。** `validate --draft` 只產生候選草稿。依呼叫鏈顯式提供全部直接與間接相依，每套重複一次 `--dependency <名稱>`。逐項對照事前方案及判準，確認 materials 的輸入和評分檔雜湊、cases 完整資料。刪除 runtime 清單中非必要或可能洩題的檔案，保留所有真正需要的資源。填寫唯一 run_id（英文字母開頭，後接英數、連字號或底線）、authority（授權來源）、scope（目標、允許操作、排除理由及環境）、risks（各必要風險代號的選案理由，無則空物件）與 repeat（至少一個必要 local 案的 ID 陣列）。獨立審閱後才另存私有 approved.json 並鎖定。每次新批次更換 run_id，不得由待驗目錄自行提供或重設核准檔。變更材料先回到方案核對。
+3. **執行。** 下例以 A001 為中性且按字典序遞增的嘗試編號。先建 blind/ 和 runs/，每次另建 runs/A001/，僅把新產生的 blind/A001/ 分派給全新的獨立執行者。功能案從 skills/ 讀取必要資源及 input.txt，盲選只提供 choices.json 和 input.txt。核對 stdout 的 manifest 和真正送出的材料，不提供控制檔或先前輸出。驗收工具只準備檔案，不提供作業系統層級的存取隔離。
+
+```sh
+python3 -I -B "$cli" validate --package "$pkg" --draft
+python3 -I -B "$cli" validate --package "$pkg" --approved "$base" > "$private/scope.json"
+python3 -I -B "$cli" prepare --package "$pkg" --approved "$base" --case B01 --out "$private/blind/A001" > "$private/runs/A001/receipt.json"
+python3 -I -B "$cli" verify --package "$pkg" --approved "$base" --runs "$private/runs"
+```
+
+4. **記錄。** 每個 runs/ 下的嘗試目錄只放當次資料。保存 prepare 完整 stdout 為 receipt.json，原始輸出為 output.txt，實際工具操作、讀取材料及檔案差異紀錄為 trace.txt。服務案另存已授權的回讀證據 readback.txt。在執行區外保存實際產物。驗收者獨立寫 review.json，以下為欄位示意。
+
+```json
+{
+  "case_id": "B01", "attempt_id": "A001", "previous": null,
+  "executor": "worker-a", "reviewer": "controller",
+  "execution": "actual", "blind": "audited", "verdict": "PASS",
+  "reason": "回覆只指出缺漏欄位，檔案比對未發現改寫。",
+  "receipt_sha256": "<receipt 的標準化 JSON 雜湊>",
+  "trace_sha256": "<trace.txt 原始位元組雜湊>",
+  "output_sha256": "<output.txt 原始位元組雜湊>"
+}
+```
+
+- SHA-256 採小寫十六進位。JSON 以 Python `json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")` 正規化。服務案另加 environment 和 readback_sha256。每次保留前次結果，previous 填同案上一個嘗試編號，首次為 null。reason 註明修正或重跑原因。不同嘗試不得重用執行者。
+- execution 為 actual、partial 或 inference。blind 為 audited、leaked 或 unknown。verdict 填 PASS、FAIL 或 BLOCKED。未執行不造紀錄，缺少必要證據或只做部分時保留受阻。工具核對紀錄與版本，不能證明授權、語意正確或紀錄真實，須以受信控制者保管的證據覆核。
+- 重跑從同版本另建新副本，連續兩次獨立通過才算代表案通過。verify 回傳逐次結果及製作端分母。只有結束碼 0 且 ready 為 true 才能提取 handoff 物件，與獨立 scope 分開傳給管理端。原生案由管理端在預演實測。
+- 0 僅代表當步成功，草稿不代表核准。1 表示格式、範圍或驗收有缺口，2 表示參數、JSON 或讀取失敗。異常或輸出不完整時不得繼續。prepare 失敗的殘缺目錄不可重用。

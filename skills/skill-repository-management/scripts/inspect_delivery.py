@@ -3,7 +3,7 @@
 # requires-python = ">=3.9"
 # dependencies = []
 # ///
-"""Read-only inventory and comparison of a single candidate Skill directory."""
+"""Read-only publication review, candidate comparison and managed delivery checks."""
 import argparse
 import hashlib
 import json
@@ -91,12 +91,26 @@ def no_follow(path, flags):
     return os.open(path, flags | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
 
 
-def baseline(path):
+def unique_fields(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("duplicate field")
+    return data
+
+
+def document(path):
     if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
-        raise ValueError("invalid baseline path")
+        raise ValueError("invalid document path")
     with open(path, "r", encoding="utf-8", opener=no_follow) as stream:
-        report = json.load(stream)
-    if (not isinstance(report, dict) or set(report) != {"schema", "entries", "findings"}
+        data = json.load(stream, object_pairs_hook=unique_fields)
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    return data
+
+
+def baseline(path):
+    report = document(path)
+    if (type(report.get("schema")) is not int or set(report) != {"schema", "entries", "findings"}
             or report["schema"] != 1 or report["findings"] != []):
         raise ValueError("expected a reviewed scan with no outstanding findings")
     entries = report.get("entries")
@@ -114,16 +128,114 @@ def baseline(path):
     return entries
 
 
+PLATFORMS = {"codex": ".agents", "claude-code": ".claude"}
+CASE = re.compile(r"[A-Z][A-Z0-9_-]*")
+NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+
+
+def names(items, pattern):
+    return (isinstance(items, list) and all(isinstance(x, str) and pattern.fullmatch(x)
+                                            for x in items) and len(set(items)) == len(items))
+
+
+def native_ids(cases):
+    if not isinstance(cases, list):
+        raise ValueError("expected native cases")
+    ids, kinds = [], {}
+    for case in cases:
+        if (not isinstance(case, dict) or set(case) != {"id", "platform", "kind"}
+                or not isinstance(case["platform"], str) or case["platform"] not in PLATFORMS
+                or case["kind"] not in ("trigger_yes", "trigger_no")):
+            raise ValueError("invalid native case")
+        ids.append(case["id"])
+        kinds.setdefault(case["platform"], set()).add(case["kind"])
+    if not names(ids, CASE) or any(len(pair) != 2 for pair in kinds.values()):
+        raise ValueError("expected distinct native cases and both trigger outcomes")
+    return ids
+
+
+def check_scope(scope, skill):
+    """Only a separately retained scope may determine which siblings are scanned."""
+    if (set(scope) != {"skill", "approval_sha256", "required", "repeat", "native", "dependencies"}
+            or scope["skill"] != skill or not NAME.fullmatch(skill)
+            or not isinstance(scope["approval_sha256"], str)
+            or not re.fullmatch("[a-f0-9]{64}", scope["approval_sha256"])
+            or not names(scope["dependencies"], NAME) or skill in scope["dependencies"]
+            or not names(scope["required"], CASE) or not scope["required"]
+            or not names(scope["repeat"], CASE) or not scope["repeat"]
+            or not set(scope["repeat"]) <= set(scope["required"])
+            or set(native_ids(scope["native"])) & set(scope["required"])):
+        raise ValueError("invalid approval scope")
+
+
+def fingerprint(entries):
+    data = json.dumps(entries, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def gate(args):
+    """Reconcile controller records with the actual tree and installation links."""
+    skill = args.source.name
+    root = args.source.parent.resolve(strict=True)
+    for path in (args.scope, args.handoff, args.evidence, args.baseline):
+        if path.resolve(strict=True).is_relative_to(root):
+            raise ValueError("control data inside the delivery tree")
+    scope = document(args.scope)
+    check_scope(scope, skill)
+    handoff, evidence = document(args.handoff), document(args.evidence)
+    checked = baseline(args.baseline)
+    packages = {}
+    issues = []
+    for name in [skill, *scope["dependencies"]]:
+        report = inventory(root / name)
+        if report["findings"]:
+            issues.append("publication:" + name)
+        if name == skill and report["entries"] != checked:
+            issues.append("candidate_changed")
+        packages[name] = fingerprint(report["entries"])
+
+    expected = {k: v for k, v in scope.items() if k != "dependencies"}
+    expected.update(schema_version=1, packages=packages, ready=True,
+                    results={key: "PASS" for key in scope["required"]})
+    if (type(handoff.get("schema_version")) is not int or handoff.get("ready") is not True
+            or expected != handoff):
+        issues.append("handoff_mismatch")
+
+    # Actual file identities and observed platform discovery are separate requirements.
+    if (evidence.get("stage") != args.stage or evidence.get("skill") != skill
+            or evidence.get("packages") != packages or evidence.get("check") is not True):
+        issues.append("installation_evidence")
+    for platform, folder in PLATFORMS.items():
+        link = args.home / folder / "skills" / skill
+        if not link.is_symlink() or os.readlink(link) != str(root / skill):
+            issues.append("entry:" + platform)
+        loaded = evidence.get("loaded")
+        if not isinstance(loaded, dict) or loaded.get(platform) is not True:
+            issues.append("discovery:" + platform)
+    ids = native_ids(scope["native"]) if args.stage == "preflight" else []
+    if evidence.get("native") != {key: "PASS" for key in ids}:
+        issues.append("native_evidence")
+    return {"stage": args.stage, "ready": not issues, "findings": issues}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="operation", required=True)
-    for action in ("scan", "compare"):
+    for action in ("scan", "compare", "gate"):
         cmd = sub.add_parser(action)
         cmd.add_argument("--source", type=Path, required=True)
-        if action == "compare":
+        if action in ("compare", "gate"):
             cmd.add_argument("--baseline", type=Path, required=True)
+        if action == "gate":
+            cmd.add_argument("--stage", required=True, choices=("preflight", "installed"))
+            for option in ("scope", "handoff", "home", "evidence"):
+                cmd.add_argument("--" + option, type=Path, required=True)
     args = parser.parse_args()
     try:
+        if args.operation == "gate":
+            result = gate(args)
+            print(json.dumps(result, sort_keys=True))
+            return int(not result["ready"])
         old = baseline(args.baseline) if args.operation == "compare" else None
         result = inventory(args.source)
     except (OSError, ValueError, RecursionError) as exc:
