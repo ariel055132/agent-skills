@@ -40,10 +40,13 @@
 
 ## Codex 個人全域規則
 
-選用下列範本，將 Markdown 原文整份追加到工作電腦的 `~/.codex/AGENTS.md`，保留既有規則。兩份可併用。若已設定 `CODEX_HOME`，請使用該目錄下的 `AGENTS.md`。
+將選用的範本全文依下列順序追加至工作電腦的 `~/.codex/AGENTS.md`，保留既有規則。若已設定 `CODEX_HOME`，使用該目錄下的 `AGENTS.md`。已有前兩段時，只需追加第三段一次。
 
-- [開發前規劃](templates/codex/global/AGENTS.pre-development-planning.md)讓 Codex 在改單前判斷哪些變更需要先確認，不會自動切換 Plan Mode。
-- [持續改善](templates/codex/global/AGENTS.continuous-improvement.md)讓 Codex 從錯誤中主動提出規則，經你確認後才更新指定的檔案。全域規則可跨專案生效，各專案的檔案不會自動同步。
+1. [開發前規劃](templates/codex/global/AGENTS.pre-development-planning.md)決定哪些變更要先提計畫，等你確認後才實作。這項規則不會自動切換介面的 Plan Mode。
+2. [持續改善](templates/codex/global/AGENTS.continuous-improvement.md)讓 Codex 從錯誤中提出規則，經你確認後才更新指定檔案。
+3. [開發流程自動化](templates/codex/global/AGENTS.workflow-automation.md)搭配第一段使用。需要先提計畫時，子代理在實作前分析、實作後獨立審查。所有完成的修改都附提交訊息草稿，遇到值得重用的流程時另提建議。
+
+全域規則適用於各專案，測試指令與提交格式仍依專案規範。套用後，在有退款功能的專案開啟新的 Codex 對話，試著問「只做規劃。我要調整退款金額的捨入方式，請列出受影響的路徑和驗收情境。」主代理應委派子代理做唯讀分析，交付計畫後停下，不改檔、不附提交草稿。若環境無法啟動子代理，應說明缺少的分析。
 
 `scripts/skills.py` 不會安裝這些範本。倉庫根目錄的 [AGENTS.md](AGENTS.md) 是本倉庫的維護指南。
 
