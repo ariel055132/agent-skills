@@ -1,0 +1,6 @@
+請替 event-check 的審核那一步補上規則。我沒有指明是哪一種審核。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-check/SKILL.md": "---\nname: event-check\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 資料 → 輸入\n2. **THINK** 審核報名 → 名單\n3. **THINK** 審核付款 → 明細\n4. **WRITE** 回覆名單和明細 → 本流程完成"
+}

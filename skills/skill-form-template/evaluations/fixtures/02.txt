@@ -1,0 +1,6 @@
+在 schedule/templates/ 建立 board.md 及完整範例。第一行固定「# 場次」，空行後是可替換的整段無序清單。可有任意多行。範例依序列「日場」和「夜場」。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "schedule/SKILL.md": "---\nname: schedule\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **WRITE** 依輸入回覆 → 本流程完成"
+}

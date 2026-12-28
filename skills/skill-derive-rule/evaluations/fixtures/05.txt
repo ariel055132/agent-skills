@@ -1,0 +1,7 @@
+只替 event-check 的 Phase 1 步驟 4 追加出席時段必須是上午或下午的規則及正反例，仍需核對代號。步驟 3 只檢查代號，不能套用時段限制。請保留共用檔原文，另建 rules/period.md 並接回。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-check/SKILL.md": "---\nname: event-check\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **READ** `rules/entry.md` → 代號要求\n3. **THINK** 依代號要求初審輸入 → 名單\n4. **THINK** 依代號要求複審名單 → 結果\n5. **WRITE** 回覆結果 → 本流程完成",
+  "event-check/rules/entry.md": "# 報名\n\n## Rule 1 - 場次代號\n- 場次代號要用大寫字母。\n\n### Good Example\n- AB 均為大寫。\n\n### Bad Example\n- ab 含小寫。"
+}

@@ -1,0 +1,7 @@
+替 event-check 的 Phase 1 步驟 3 增加「名額必須為正整數」的規則及正反例。沿用同一步驟的規則檔，保留既有代號要求，銜接已完整就保留入口原文。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-check/SKILL.md": "---\nname: event-check\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **READ** `rules/entry.md` → 審核要求\n3. **THINK** 依審核要求檢查輸入 → 結果\n4. **WRITE** 回覆結果 → 本流程完成",
+  "event-check/rules/entry.md": "# 報名\n\n## Rule 1 - 場次代號\n- 場次代號要用大寫字母。\n\n### Good Example\n- AB 均為大寫。\n\n### Bad Example\n- ab 含小寫。"
+}

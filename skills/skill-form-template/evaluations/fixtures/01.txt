@@ -1,0 +1,6 @@
+直接為 schedule 寫 templates/item.json 和對應範例。JSON 物件只有 title、label、seats 三鍵。前兩鍵共用同一字串填位 {{title}}，最後一鍵為整數填位 {{seats}}。範例用「晨讀」和 8。另試填「晚讀」和 12 並用 JSON 解析器驗證，勿改入口。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "schedule/SKILL.md": "---\nname: schedule\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資料 → 輸入\n2. **WRITE** 依輸入回覆 → 本流程完成"
+}

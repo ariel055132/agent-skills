@@ -1,0 +1,6 @@
+請把 event-card 的 Phase 1 步驟 3 檔案格式抽成 templates/card.md 和完整範例，接回 SOP。固定第一行「# 活動」，空行後填活動名稱，範例用「晨讀」。沿用既有成果時直接檢視。這一步只製作資源及流程。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-card/SKILL.md": "---\nname: event-card\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 來源與操作 → 工作資料\n2. **CHECK** 是否沿用既有成果\n   - 沿用 → Phase 1 步驟 4\n   - 重做 → Phase 1 步驟 3\n3. **WRITE** 依工作資料寫入 `out/card.md`，第一行為「# 活動」，空行後寫活動名稱 → 成果\n4. **WRITE** 顯示成果供檢視 → 檢視稿\n\n## Phase 2：確認交付\n\n1. **ASK** 是否重做 → 取得答案後前往 Phase 2 步驟 2\n2. **CHECK** 是否要求重做\n   - 是 → Phase 1 步驟 3\n   - 否 → Phase 2 步驟 3\n3. **WRITE** 交付檢視稿 → 本流程完成"
+}

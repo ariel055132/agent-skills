@@ -1,0 +1,6 @@
+幫 event-card 的寫檔步驟抽取格式，只有一個步驟要處理，但我未指定哪一步。
+
+以下是已備妥的起始檔案，內容為 UTF-8，每檔結尾補一個換行。
+{
+  "event-card/SKILL.md": "---\nname: event-card\ndescription: 處理合成的活動資料。\n---\n\n# SOP\n\n## Phase 1：完成處理\n\n1. **READ** 活動資訊 → 資料\n2. **WRITE** 將名單寫至 `out/list.md` → 名單檔\n3. **WRITE** 將摘要寫至 `out/summary.md` → 本流程完成"
+}
