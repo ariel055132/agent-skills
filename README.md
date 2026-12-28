@@ -37,6 +37,12 @@
 
 `skill-derive-*` 會讀取同層的 `skill-form-sop` 和對應的 `skill-form-*`。若要使用全部三種抽取流程，請將這七套一起安裝，保留原目錄名稱。
 
+## Codex 個人全域規則
+
+要讓 Codex 在改單前判斷哪些變更需要先確認，請將[開發前規劃範本](templates/codex/global/AGENTS.pre-development-planning.md)的 Markdown 原文整份追加到工作電腦的 `~/.codex/AGENTS.md`，保留既有規則。若已設定 `CODEX_HOME`，請使用該目錄下的 `AGENTS.md`。
+
+範本只規範工作流程，不會自動切換 Plan Mode。`scripts/skills.py` 不會安裝這份範本。倉庫根目錄的 [AGENTS.md](AGENTS.md) 是本倉庫的維護指南。
+
 ## 在同一台 Mac 共用一份 Skills
 
 這份倉庫就是本機使用的版本。安裝工具依 [skills.txt](skills.txt) 逐套建立直接連結，兩個入口會讀取同一份檔案。編輯檔案、切換分支或更新倉庫都會改變下次讀取的內容，未提交的草稿也會生效。
