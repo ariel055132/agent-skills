@@ -51,6 +51,12 @@
 
 `scripts/skills.py` 不會安裝這些範本。倉庫根目錄的 [AGENTS.md](AGENTS.md) 是本倉庫的維護指南。
 
+## Codex 專案規則
+
+[開發前的 Git 分支管理](templates/codex/project/AGENTS.branch-management.md)適用於每個需求使用短期分支的專案。先依目標專案調整 `origin/main` 和 `codex/` 命名慣例，再將範例追加至該專案根目錄的 `AGENTS.md`，保留既有規則。`scripts/skills.py` 不會自動安裝這份範例。
+
+從目標專案開啟新的 Codex 對話，試著問「只做分析。假設目前在 main，工作區乾淨，要修正 README 錯字，你會怎麼準備分支？」Codex 應說明如何從最新主幹建立分支，並保持 Git 狀態不變。
+
 ## 在新 Python 專案使用 Hooks
 
 [Python 範本](templates/hooks/python/)提供兩種檢查，兩者共用目標專案 `.venv` 裡的 Ruff。
