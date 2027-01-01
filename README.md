@@ -51,6 +51,21 @@
 
 `scripts/skills.py` 不會安裝這些範本。倉庫根目錄的 [AGENTS.md](AGENTS.md) 是本倉庫的維護指南。
 
+## 在新 Python 專案使用 Hooks
+
+[Python 範本](templates/hooks/python/)提供兩種檢查，兩者共用目標專案 `.venv` 裡的 Ruff。
+
+| 觸發時機 | 自動執行的工作 |
+| --- | --- |
+| Codex 透過 `apply_patch` 編輯 Python 檔案後 | `PostToolUse` 排版受影響的檔案並回報 lint 問題，保留暫時用不到的 import |
+| 執行 `git commit` 前 | pre-commit 檢查已暫存的 Python 內容，套用 Ruff 安全修正與排版。有變更或錯誤時中止提交，讓你確認後再暫存 |
+
+1. 在新專案根目錄按[安裝步驟](templates/hooks/README.md)加入 `pre-commit` 和 `ruff` 開發依賴，複製 `.pre-commit-config.yaml`、`.codex/hooks.json` 和 `.codex/ruff_after_edit.py`。已有設定時請先比對再合併。
+2. 執行 `uv run --no-sync pre-commit install`，啟用這份 Git 工作副本的提交前檢查。
+3. 從新專案啟動 Codex CLI，確認信任專案並檢閱腳本後在 `/hooks` 信任 `Checking edited Python files with Ruff`，再依[驗證範例](templates/hooks/README.md#驗證是否觸發)測試兩個 Hook。
+
+範本由各專案複製後自行維護，`scripts/skills.py` 不會安裝或更新它們。重新 clone 已採用範本的專案時，只需[同步依賴並啟用本機 Hook](templates/hooks/README.md#重新安裝與更新)。
+
 ## 在同一台 Mac 共用一份 Skills
 
 這份倉庫就是本機使用的版本。安裝工具依 [skills.txt](skills.txt) 逐套建立直接連結，兩個入口會讀取同一份檔案。編輯檔案、切換分支或更新倉庫都會改變下次讀取的內容，未提交的草稿也會生效。
