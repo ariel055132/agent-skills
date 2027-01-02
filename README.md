@@ -57,6 +57,16 @@
 
 從目標專案開啟新的 Codex 對話，試著問「只做分析。假設目前在 main，工作區乾淨，要修正 README 錯字，你會怎麼準備分支？」Codex 應說明如何從最新主幹建立分支，並保持 Git 狀態不變。
 
+## Claude Code 專案審查規則
+
+[審查規範範本](templates/claude/project/REVIEW.guidelines.md)提供七個章節。[SQL Generator 完整範例](templates/claude/project/REVIEW.guidelines.example.md)示範如何判斷批次寫入、失敗復原及測試斷言的風險。
+
+1. 將範本複製到目標專案根目錄，命名為 `REVIEW.md`。若檔案已存在，先比對並合併需要的段落。
+2. 依專案規格替換所有 `{{填位名稱}}`。同名填位使用相同內容，獨立成行的規則可填入多行 Markdown 清單或表格。以目標專案的資料、介面與測試契約為準。
+3. 以一組已知錯誤及其修復版驗證審查結果。例如檔案應完整保留時，審查應指出只驗證檔案存在的缺口，恢復內容比對後不再重複回報。
+
+Claude Code v2.1.333 起，內建的 [`/code-review`](https://code.claude.com/docs/en/code-review-local) 會讀取最近一次抓取的 `origin` 預設分支上的根目錄 `REVIEW.md`。合併規則並更新遠端追蹤資料後，可驗證內建審查是否套用規則。若要在合併前用自訂提示試跑，請明確提供可信任版本的規則。`scripts/skills.py` 不會安裝這些範本。
+
 ## 在新 Python 專案使用 Hooks
 
 [Python 範本](templates/hooks/python/)提供兩種檢查，兩者共用目標專案 `.venv` 裡的 Ruff。
